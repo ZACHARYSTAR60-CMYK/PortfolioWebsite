@@ -1,0 +1,266 @@
+<title>Zach Wong Portfolio</title>
+<meta name="claude:search" content="Portfolio website for a 3D modeler, illustrator and developer. Work view lists projects such as a ZBrush skull sculpt, magazine spreads and screenprint graphics; a Gallery view shows all images; an About view has a bio and contact details. Image lightbox included. Minimal layout inspired by film and photo portfolios.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky wordmark + nav; Work = project grid, Gallery = masonry of all images, About = bio + contact; lightbox opens any project. */
+:root{
+  --bg:#EFEEEB;
+  --fg:#16151a;
+  --muted:#686670;
+  --line:#d2d0d6;
+  --accent:#5b45b8;
+  --tile:#dedce2;
+  --font-display:'Archivo',Helvetica,Arial,sans-serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--fg:#e6e6e6;--muted:#8a8a8a;--line:#262626;--accent:#b7a1ff;--tile:#1a1a1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--fg:#e6e6e6;--muted:#8a8a8a;--line:#262626;--accent:#b7a1ff;--tile:#1a1a1a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding-block:1.1rem}
+.mark{font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3.2vw,2rem);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;line-height:1}
+nav{display:flex;gap:1.6rem;font-family:var(--font-display);font-weight:500;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--muted);padding-block:.25rem;border-bottom:2px solid transparent}
+nav a:hover{color:var(--fg)}
+nav a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
+main{padding-block:2.5rem 4rem}
+.view[hidden]{display:none}
+h1,h2{font-family:var(--font-display);text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;margin:0 0 1.2rem;line-height:1.05;text-transform:uppercase}
+.lede{color:var(--muted);max-width:52ch;margin:0 0 2.5rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 2rem}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.35rem .9rem;font-family:var(--font-display);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.projects{display:grid;gap:2.5rem 1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.project{display:grid;gap:.75rem;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.ph{background:var(--tile);aspect-ratio:var(--ar,4/3);width:100%;position:relative;overflow:hidden;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.project:hover .ph img{transform:scale(1.03)}
+.ph span{font-family:var(--font-display);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.count{position:absolute;right:.6rem;bottom:.6rem;background:var(--bg);color:var(--fg);font-family:var(--font-display);font-size:.7rem;letter-spacing:.1em;padding:.15rem .5rem}
+.meta{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
+.meta small{color:var(--muted);font-size:inherit;text-align:right}
+.project:hover .meta b{color:var(--accent)}
+.stills{columns:1;column-gap:1rem}
+.stills button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 1rem;break-inside:avoid;cursor:zoom-in}
+.stills img{width:100%;display:block}
+@media(min-width:620px){.stills{columns:2}}
+@media(min-width:960px){.stills{columns:3}}
+.posts{display:grid;max-width:720px}
+.post{padding-block:1.75rem;border-top:1px solid var(--line)}
+.post h2{margin:.2rem 0 .6rem;font-size:1.6rem;line-height:1.2}
+.post .when{font-family:var(--font-display);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.post p{margin:0 0 1em}
+.about{display:grid;gap:2.5rem}
+.about p{max-width:60ch;margin:0 0 1.2em}
+@media(min-width:860px){.about{grid-template-columns:5fr 6fr;gap:4rem;align-items:start}.about .side{position:sticky;top:6rem}}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts b{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--muted)}
+.email{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:0 0 2rem;font-family:var(--font-display);letter-spacing:.04em}
+button,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--fg);color:var(--bg);border:0;padding:.7rem 1.4rem;font-family:var(--font-display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);padding:.4rem .9rem}
+.btn:hover{background:var(--accent);color:var(--bg)}
+form{display:grid;gap:1rem;max-width:520px;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+form h2{margin:0;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase}
+label{display:grid;gap:.35rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-family:var(--font-display);color:var(--muted)}
+input,textarea{background:transparent;border:1px solid var(--line);padding:.7rem .8rem;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--fg);width:100%;border-radius:0}
+textarea{min-height:130px;resize:vertical}
+.status{min-height:1.5em;color:var(--accent);font-size:.95rem;margin:0}
+footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.94);display:none;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));color:#eee}
+.lb.open{display:grid}
+.lb-stage{min-height:0;display:grid;place-items:center;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-info{max-width:720px;margin:0 auto;padding-top:1rem;text-align:center;font-size:.95rem}
+.lb-info b{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;display:block}
+.lb-info p{margin:.3rem 0 0;color:#bbb;line-height:1.5}
+.lb button{position:absolute;background:rgba(0,0,0,.5);color:#fff;border:1px solid #444;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.lb .x{top:0;right:0}.lb .prev{left:0;top:50%}.lb .next{right:0;top:50%}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=DM+Sans:wght@400;500&display=swap">
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#work">Zach Wong</a>
+    <nav aria-label="Main">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#blog" data-nav="blog">Blog</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="view-work" hidden>
+    <h1>Work</h1>
+    <p class="lede">3D modeling, illustration and web development.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section class="view" id="view-gallery" hidden>
+    <h1>Gallery</h1>
+    <div class="stills" id="stills"></div>
+  </section>
+
+  <section class="view" id="view-blog" hidden>
+    <h1>Blog</h1>
+    <p class="lede">Written work, ideas and projects.</p>
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <section class="view" id="view-about" hidden>
+    <div class="about">
+      <div>
+        <h1>About Me</h1>
+        <p>I make 3D models, illustrations and websites. My work moves between ZBrush sculpting, graphite and charcoal drawing, digital illustration and screenprinting.</p>
+        <p>The skull model began as a "traditional sculpt" assignment in a digital sculpting class, built from Photoshop reference sheets and finished in ZBrush. My illustration work includes visual spreads for Title Magazine's 10th issue, The In-between, and a Homonculus graphic made during my Artworks gallery fellowship.</p>
+        <p>I also build my own sites and run a DnD campaign, which is where the maps on my blog come from.</p>
+      </div>
+      <div class="side">
+        <ul class="facts">
+          <li><b>Focus</b><span>3D, Illustration, Development</span></li>
+          <li><b>Tools</b><span>ZBrush, Photoshop</span></li>
+          <li><b>Email</b><span id="email-text">wongzach2001@gmail.com</span></li>
+        </ul>
+        <div class="email" style="margin-top:1rem"><button class="btn ghost" id="copy" type="button">Copy email</button></div>
+        <form id="contact" novalidate>
+          <h2>Get in touch</h2>
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+          <div><button class="btn" type="submit">Send message</button></div>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Zach Wong</span><span>Design · Development · Illustration</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-stage">
+    <button class="x" id="lb-x" aria-label="Close">×</button>
+    <button class="prev" id="lb-p" aria-label="Previous">‹</button>
+    <img id="lb-img" alt="">
+    <button class="next" id="lb-n" aria-label="Next">›</button>
+  </div>
+  <div class="lb-info"><b id="lb-t"></b><p id="lb-d"></p></div>
+</div>
+
+<script>
+/* ===== Content: edit here. Images live in img/ ===== */
+var EMAIL="wongzach2001@gmail.com";
+var P=[
+ {t:"Skull Model",c:"3D Modeling",y:"2026",d:"A 3D model of a skull, made for a digital sculpting class. Built from Photoshop reference sheets in ZBrush. Next step is prepping it for 3D printing.",
+  imgs:[["skull-front","Front view"],["skull-side","Side view"],["skull-top","Top view"]]},
+ {t:"Skull Drawing",c:"Illustration",y:"2026",d:"Drawing reference for the skull sculpt.",imgs:[["skull-drawing","Skull drawing"]]},
+ {t:"Studies and Illustrations",c:"Illustration",y:"2026",d:"A study of illustration by Mike Mignola, honing techniques in drafting and values. Graphite on newspaper.",imgs:[["troll-study","Study of Troll"]]},
+ {t:"Title Magazine Spreads",c:"Illustration",y:"2025",d:"Visual spreads for Title Magazine's 10th issue, The In-between. Charcoal, graphite and digital illustration combine to create the feeling of being between two phases of life, developed from the in-betweens of animation cels.",imgs:[["inbetween-1","First spread"],["inbetween-2","Second spread"]]},
+ {t:"Homonculus",c:"Illustration",y:"2025",d:"A visual graphic developed during my Artworks gallery fellowship. Screenprinted onto silkscreen, then put onto t-shirts and prints. The graphic resembles all the various emotions and people we are to others.",imgs:[["homonculus","Homonculus, framed"]]},
+ {t:"Clayman",c:"3D Modeling",y:"2026",d:"Add a short description of this sculpt.",imgs:[["clayman-front","Front face"],["clayman-side","Side view"]]},
+ {t:"Rigged Model",c:"3D Modeling",y:"2026",d:"Add a short description of this rig.",imgs:[["rigged","Rigged model"]]},
+ {t:"Light Scan Face",c:"3D Modeling",y:"2026",d:"Add a short description of this scan.",imgs:[["lightscan","Light scan of a face"]]},
+ {t:"Bedframe",c:"3D Modeling",y:"2026",d:"Add a short description of this model.",imgs:[["bedframe","Bedframe model"]]}
+];
+var BLOG=[ /* newest first; add posts by copying a block */
+ {t:"DnD Maps and updates",tag:"First post",y:"2026",body:["Some things I have been working on for my DnD campaign.","Maps, drawings, and other cool tidbits from my dungeons and dragons campaign."]}
+];
+/* ================================================= */
+var $=function(i){return document.getElementById(i)};
+var cats=["All"].concat(P.reduce(function(a,p){if(a.indexOf(p.c)<0)a.push(p.c);return a},[]));
+var cur="All";
+function src(n){return "img/"+n+".jpg"}
+function renderProjects(){
+  var box=$("projects");box.innerHTML="";
+  P.forEach(function(p,i){
+    if(cur!=="All"&&p.c!==cur)return;
+    var b=document.createElement("button");b.className="project";b.type="button";
+    var ph=document.createElement("div");ph.className="ph";
+    var im=document.createElement("img");im.src=src(p.imgs[0][0]);im.alt=p.imgs[0][1];im.loading="lazy";ph.appendChild(im);
+    if(p.imgs.length>1){var c=document.createElement("span");c.className="count";c.style.cssText="position:absolute;color:var(--fg)";c.textContent=p.imgs.length+" images";ph.appendChild(c)}
+    var m=document.createElement("div");m.className="meta";m.innerHTML="<b></b><small></small>";
+    m.firstChild.textContent=p.t;m.lastChild.textContent=p.c+" · "+p.y;
+    b.appendChild(ph);b.appendChild(m);
+    b.addEventListener("click",function(){openLb(p,0)});
+    box.appendChild(b);
+  });
+}
+function renderFilters(){
+  var f=$("filters");f.innerHTML="";
+  cats.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
+    b.setAttribute("aria-pressed",String(c===cur));
+    b.addEventListener("click",function(){cur=c;renderFilters();renderProjects()});
+    f.appendChild(b);
+  });
+}
+function renderGallery(){
+  var g=$("stills");
+  P.forEach(function(p){p.imgs.forEach(function(x,k){
+    var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",p.t+": "+x[1]);
+    var im=document.createElement("img");im.src=src(x[0]);im.alt=x[1];im.loading="lazy";b.appendChild(im);
+    b.addEventListener("click",function(){openLb(p,k)});g.appendChild(b);
+  })});
+}
+var lp=null,li=0;
+function showLb(){
+  var x=lp.imgs[li];$("lb-img").src=src(x[0]);$("lb-img").alt=x[1];
+  $("lb-t").textContent=lp.t+(lp.imgs.length>1?" ("+(li+1)+"/"+lp.imgs.length+")":"");
+  $("lb-d").textContent=lp.d;
+  $("lb-p").hidden=$("lb-n").hidden=lp.imgs.length<2;
+}
+function openLb(p,k){lp=p;li=k;showLb();$("lb").classList.add("open");document.body.style.overflow="hidden";$("lb-x").focus()}
+function closeLb(){$("lb").classList.remove("open");$("lb-img").removeAttribute("src");document.body.style.overflow=""}
+function step(d){if(!lp||lp.imgs.length<2)return;li=(li+d+lp.imgs.length)%lp.imgs.length;showLb()}
+$("lb-x").onclick=closeLb;$("lb-p").onclick=function(){step(-1)};$("lb-n").onclick=function(){step(1)};
+$("lb").addEventListener("click",function(e){if(e.target.classList.contains("lb-stage")||e.target.id==="lb")closeLb()});
+document.addEventListener("keydown",function(e){
+  if(!$("lb").classList.contains("open"))return;
+  if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
+});
+function renderPosts(){
+  var b=$("posts");
+  BLOG.forEach(function(p){
+    var a=document.createElement("article");a.className="post";
+    var w=document.createElement("div");w.className="when";w.textContent=p.tag+" · "+p.y;
+    var h=document.createElement("h2");h.textContent=p.t;
+    a.appendChild(w);a.appendChild(h);
+    p.body.forEach(function(t){var q=document.createElement("p");q.textContent=t;a.appendChild(q)});
+    b.appendChild(a);
+  });
+}
+var views=["work","gallery","blog","about"];
+function route(){
+  var h=(location.hash||"#work").slice(1);if(views.indexOf(h)<0)h="work";
+  views.forEach(function(v){$("view-"+v).hidden=(v!==h)});
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+renderFilters();renderProjects();renderGallery();renderPosts();route();
+$("copy").addEventListener("click",function(){
+  var b=this;function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy email"},1500)}
+  function sel(){var r=document.createRange();r.selectNodeContents($("email-text"));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  if(navigator.clipboard){navigator.clipboard.writeText(EMAIL).then(done,sel)}else sel();
+});
+$("contact").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,s=$("status");
+  if(!f.name.value.trim()||!f.email.validity.valid||!f.message.value.trim()){s.textContent="Fill in your name, a valid email and a message.";return}
+  s.textContent="This preview page cannot send messages. Email "+EMAIL+" directly.";
+});
+</script>
