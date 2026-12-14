@@ -182,7 +182,7 @@ var BLOG=[ /* newest first; add posts by copying a block */
 var $=function(i){return document.getElementById(i)};
 var cats=["All"].concat(P.reduce(function(a,p){if(a.indexOf(p.c)<0)a.push(p.c);return a},[]));
 var cur="All";
-function src(n){return "img/"+n+".jpg"}
+function src(n){return n+".jpg"}
 function renderProjects(){
   var box=$("projects");box.innerHTML="";
   P.forEach(function(p,i){
